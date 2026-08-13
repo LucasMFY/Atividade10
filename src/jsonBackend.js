@@ -7,8 +7,29 @@ export function ok(data, status = 200) {
 }
 
 export function parseJsonPayload(payload) {
-  // TODO: aceitar string JSON ou objeto ja parseado.
-  throw new Error("TODO: implemente parseJsonPayload");
+  // Se já for um objeto (ou não for string), retorna mantendo a referência
+  if (typeof payload !== "string") {
+    return {
+      ok: true,
+      data: payload,
+      error: null
+    };
+  }
+
+  try {
+    const data = JSON.parse(payload);
+    return {
+      ok: true,
+      data: data,
+      error: null
+    };
+  } catch (error) {
+    return {
+      ok: false,
+      data: null,
+      error: "Payload JSON invalido"
+    };
+  }
 }
 
 export function normalizeUser(payload) {
