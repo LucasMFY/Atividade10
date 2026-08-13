@@ -1,0 +1,17 @@
+{
+  "name": "atividade10-tdd-json-backend",
+  "version": "1.0.0",
+  "description": "Mini ambiente TDD para treinar manipulacao de JSONs como funcoes de backend.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  },
+  "keywords": [
+    "tdd",
+    "json",
+    "backend"
+  ],
+  "author": "Rafael Maciel Bertani e Lucas Figueiredo Ybarra",
+  "license": "MIT"
+}
