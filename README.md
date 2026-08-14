@@ -8,12 +8,6 @@ Mini ambiente de TDD para treinar funcoes de backend que recebem, validam e tran
 npm test
 ```
 
-Para rodar em modo observacao:
-
-```bash
-npm run test:watch
-```
-
 ## Fluxo sugerido de TDD
 
 1. Rode `npm test` e veja o primeiro teste falhar.
@@ -492,5 +486,8 @@ Atividade10/
   package.json
 ```
 
+Nomes:
+
 Rafael Maciel Bertani
+
 Lucas Figueiredo Ybarra
