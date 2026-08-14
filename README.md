@@ -491,3 +491,6 @@ Atividade10/
     jsonBackend.test.js
   package.json
 ```
+
+Rafael Maciel Bertani
+Lucas Figueiredo Ybarra
