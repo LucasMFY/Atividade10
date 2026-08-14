@@ -33,31 +33,86 @@ export function parseJsonPayload(payload) {
 }
 
 export function normalizeUser(payload) {
-  // TODO: retornar { id, name, email, roles } com strings tratadas.
-  throw new Error("TODO: implemente normalizeUser");
+  
+  const id = payload.id? parseInt(payload.id, 10):null;
+  const name = payload.name? payload.name.toLowerCase().trim().split(/\s+/).map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '):null;
+  const email = payload.email? payload.email.trim().toLowerCase():null;
+  const roles = payload.roles? [payload.roles[0].trim().toLowerCase(), payload.roles[1].trim().toLowerCase()]:[];
+
+  return {
+    ...(id !== null && { id }),
+    ...(name !== null && { name }),
+    ...(email !== null && { email }),
+    ...(roles !== null && { roles }),
+  };
+
 }
 
 export function filterActiveUsers(users) {
-  // TODO: retornar apenas usuarios com active === true.
-  throw new Error("TODO: implemente filterActiveUsers");
+  return users.filter(user => user.active==true);
 }
 
 export function groupOrdersByCustomer(orders) {
-  // TODO: agrupar pedidos em um objeto usando customerId como chave.
-  throw new Error("TODO: implemente groupOrdersByCustomer");
+  let result = {};
+  for (const order of orders) {
+    if(result[order.customerId]){
+      result[order.customerId].push(order);
+    }
+    else{
+      result[order.customerId] = [order];
+    }
+  }
+  return result;
 }
 
 export function summarizeOrders(orders) {
-  // TODO: calcular totalOrders, totalRevenue e averageTicket.
-  throw new Error("TODO: implemente summarizeOrders");
+  const total = orders.reduce( (total, order) => total+=order.total, 0 );
+  return {
+    totalOrders: orders.length,
+    totalRevenue: total,
+    averageTicket: orders.length!=0?total/orders.length:0
+  };
 }
 
-export function validateProductPayload(payload) {
-  // TODO: retornar { valid: boolean, errors: string[] }.
-  throw new Error("TODO: implemente validateProductPayload");
+export function validateProductPayload(product) {
+  const errors = [];
+
+  if (!product.sku) {
+    errors.push("sku e obrigatorio");
+  }
+
+  if (!product.name || product.name.trim() === "") {
+    errors.push("name e obrigatorio");
+  }
+
+  if (product.price <= 0) {
+    errors.push("price deve ser maior que zero");
+  }
+
+  if (!Number.isInteger(product.stock)) {
+    errors.push("stock deve ser um numero inteiro");
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors
+  };
 }
 
 export function updateInventoryFromEvent(inventory, eventPayload) {
-  // TODO: aplicar eventos "stock_added" e "stock_removed".
-  throw new Error("TODO: implemente updateInventoryFromEvent");
+  const event = typeof eventPayload === "string"
+    ? JSON.parse(eventPayload)
+    : eventPayload;
+
+  const { type, sku, quantity } = event;
+
+  if (type === "stock_added") {
+    inventory[sku] += quantity;
+  }
+
+  if (type === "stock_removed") {
+    inventory[sku] = Math.max(0, inventory[sku] - quantity);
+  }
+
+  return inventory;
 }
